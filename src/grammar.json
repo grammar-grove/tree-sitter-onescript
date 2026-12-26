@@ -823,7 +823,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "(?iu)(endwhile|конеццикла)"
+          "value": "(?iu)(enddo|endwhile|конеццикла)"
         }
       ]
     },
@@ -1136,7 +1136,7 @@
                 "name": "type_name",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "identifier"
+                  "name": "_expression"
                 }
               },
               {
@@ -1151,7 +1151,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "identifier"
+                        "name": "_expression"
                       }
                     ]
                   },
@@ -1395,34 +1395,42 @@
       }
     },
     "index_access": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "method_call"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": "["
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_expression"
-        },
-        {
-          "type": "STRING",
-          "value": "]"
-        }
-      ]
+      "type": "PREC_LEFT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "method_call"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "index_access"
+              }
+            ]
+          },
+          {
+            "type": "STRING",
+            "value": "["
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_expression"
+          },
+          {
+            "type": "STRING",
+            "value": "]"
+          }
+        ]
+      }
     },
     "call_args": {
       "type": "CHOICE",
@@ -1885,7 +1893,7 @@
             "members": [
               {
                 "type": "PATTERN",
-                "value": "\\\\.d+"
+                "value": "\\.\\d+"
               },
               {
                 "type": "BLANK"
@@ -1910,7 +1918,7 @@
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "[a-zA-Zа-яА-Я_][a-zA-Zа-яА-Я0-9_]*"
+      "value": "[\\p{L}_][\\p{L}\\p{Nd}_]*"
     },
     "_preprocessor_directive": {
       "type": "SEQ",
@@ -2003,7 +2011,7 @@
     },
     "date_literal": {
       "type": "PATTERN",
-      "value": "'\\d{8,14}'"
+      "value": "'\\d[\\d .:\\/T-]*'"
     },
     "null_literal": {
       "type": "PATTERN",

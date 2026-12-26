@@ -1,37 +1,17 @@
 name: CI
-
 on:
   push:
+    branches: [main]
   pull_request:
-
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  tree-sitter-tests:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      # ---------- Rust toolchain ----------
-      - name: Install stable toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          profile: minimal
-          override: true
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2
-
-      # ---------- tree-sitter ----------
-      - name: Install tree-sitter-cli
-        run: cargo install tree-sitter-cli --locked
-
-      - name: Generate C parser
-        run: tree-sitter generate
-
-      - name: Run corpus tests
-        run: tree-sitter test
+  grammar:
+    uses: grammar-grove/.github/.github/workflows/grammar-ci.yml@main
+  release:
+    needs: grammar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: grammar-grove/.github/.github/workflows/grammar-release.yml@main

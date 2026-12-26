@@ -1,0 +1,81 @@
+
+==========
+While loop closed by EndDo
+==========
+While a < 10 Do
+EndDo;
+
+---
+
+(source_file
+  (while_loop
+    (binary_expression
+      (member_access
+        (identifier))
+      (number))))
+
+==========
+Decimal numbers
+==========
+a = 1.5;
+b = -0.25;
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (number))
+  (assignment
+    (identifier)
+    (number)))
+
+==========
+Index of an index
+==========
+a[0][1] = m[i][j];
+
+---
+
+(source_file
+  (assignment
+    (index_access
+      (index_access
+        (identifier)
+        (number))
+      (number))
+    (member_access
+      (index_access
+        (index_access
+          (identifier)
+          (member_access
+            (identifier)))
+        (member_access
+          (identifier))))))
+
+==========
+Identifiers with ё and date literals
+==========
+Ещё = '2021-06-24 10:00:00';
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (date_literal)))
+
+==========
+New with the type name as a string
+==========
+x = New("String", p);
+
+---
+
+(source_file
+  (assignment
+    (identifier)
+    (new_operator
+      (string)
+      (member_access
+        (identifier)))))

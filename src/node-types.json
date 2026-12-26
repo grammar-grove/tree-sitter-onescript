@@ -810,6 +810,10 @@
           "named": true
         },
         {
+          "type": "index_access",
+          "named": true
+        },
+        {
           "type": "member_access",
           "named": true
         },
@@ -991,7 +995,51 @@
         "required": false,
         "types": [
           {
-            "type": "identifier",
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "date_literal",
+            "named": true
+          },
+          {
+            "type": "false_literal",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "new_operator",
+            "named": true
+          },
+          {
+            "type": "null_literal",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "ternary_operator",
+            "named": true
+          },
+          {
+            "type": "true_literal",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "undefined_literal",
             "named": true
           }
         ]
@@ -1002,11 +1050,51 @@
       "required": false,
       "types": [
         {
-          "type": "identifier",
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "date_literal",
+          "named": true
+        },
+        {
+          "type": "false_literal",
           "named": true
         },
         {
           "type": "member_access",
+          "named": true
+        },
+        {
+          "type": "new_operator",
+          "named": true
+        },
+        {
+          "type": "null_literal",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "ternary_operator",
+          "named": true
+        },
+        {
+          "type": "true_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "undefined_literal",
           "named": true
         }
       ]

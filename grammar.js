@@ -30,28 +30,13 @@ module.exports = grammar({
   conflicts: ($) => [[$.module_var_block]],
 
   rules: {
-    source_file: ($) =>
-      seq(
-        optional($.module_var_block),
-        optional($.method_block),
-        optional($._code_block)
-      ),
+    source_file: ($) => seq(optional($.module_var_block), optional($.method_block), optional($._code_block)),
 
-    annotation: ($) =>
-      seq("&", $.identifier, optional($._annotation_parameters)),
+    annotation: ($) => seq("&", $.identifier, optional($._annotation_parameters)),
     _annotation_parameters: ($) =>
-      seq(
-        "(",
-        $.annotation_parameter,
-        optional(repeat1(seq(",", $.annotation_parameter))),
-        ")"
-      ),
+      seq("(", $.annotation_parameter, optional(repeat1(seq(",", $.annotation_parameter))), ")"),
 
-    annotation_parameter: ($) =>
-      choice(
-        seq($.identifier, optional(seq("=", $._const_value))),
-        $._const_value
-      ),
+    annotation_parameter: ($) => choice(seq($.identifier, optional(seq("=", $._const_value))), $._const_value),
 
     module_var_block: ($) => repeat1($.module_var_declaration),
 
@@ -62,19 +47,13 @@ module.exports = grammar({
         $.identifier,
         repeat(seq(",", $.identifier)),
         optional($.export),
-        ";"
+        ";",
       ),
     var_block: ($) => repeat1($.var_declaration),
     method_block: ($) => repeat1($._method_declaration),
 
     var_declaration: ($) =>
-      seq(
-        new RustRegex("(?iu)(var|перем)"),
-        $.identifier,
-        repeat(seq(",", $.identifier)),
-        optional($.export),
-        ";"
-      ),
+      seq(new RustRegex("(?iu)(var|перем)"), $.identifier, repeat(seq(",", $.identifier)), optional($.export), ";"),
     _method_declaration: ($) => choice($.func_declaration, $.proc_declaration),
     func_declaration: ($) =>
       seq(
@@ -84,7 +63,7 @@ module.exports = grammar({
         $.argument_list,
         optional(new RustRegex("(?iu)(export|экспорт)")),
         seq(optional($.var_block), optional($._code_block)),
-        new RustRegex("(?iu)(endfunction|конецфункции)")
+        new RustRegex("(?iu)(endfunction|конецфункции)"),
       ),
     proc_declaration: ($) =>
       seq(
@@ -94,7 +73,7 @@ module.exports = grammar({
         $.argument_list,
         optional(new RustRegex("(?iu)(export|экспорт)")),
         seq(optional($.var_block), optional($._code_block)),
-        new RustRegex("(?iu)(endprocedure|конецпроцедуры)")
+        new RustRegex("(?iu)(endprocedure|конецпроцедуры)"),
       ),
     argument_list: ($) => seq("(", optional($.arguments), ")"),
     export: (_) => new RustRegex("(?iu)(export|экспорт)"),
@@ -110,9 +89,9 @@ module.exports = grammar({
             optional(repeat1($.annotation)),
             optional(new RustRegex("(?iu)(val|знач)")),
             $.identifier,
-            optional(seq("=", $._const_value))
-          )
-        )
+            optional(seq("=", $._const_value)),
+          ),
+        ),
       ),
 
     _code_block: ($) => repeat1(seq(choice($._statement, $.assignment))),
@@ -132,40 +111,19 @@ module.exports = grammar({
               $.try_statement,
               $.call_statement,
               $.add_handler,
-              $.remove_handler
+              $.remove_handler,
             ),
-            optional(";")
+            optional(";"),
           ),
-          ";"
-        )
+          ";",
+        ),
       ),
-    add_handler: ($) =>
-      seq(
-        new RustRegex("(?iu)(addHandler|добавитьОбработчик)"),
-        $._expression,
-        ",",
-        $._expression
-      ),
+    add_handler: ($) => seq(new RustRegex("(?iu)(addHandler|добавитьОбработчик)"), $._expression, ",", $._expression),
     remove_handler: ($) =>
-      seq(
-        new RustRegex("(?iu)(removeHandler|удалитьОбработчик)"),
-        $._expression,
-        ",",
-        $._expression
-      ),
-    call_statement: ($) =>
-      prec.left(seq(choice($.method_call, $._member_call))),
-    raise_operator: ($) =>
-      prec.right(
-        seq(
-          new RustRegex("(?iu)(raise|вызватьисключение)"),
-          optional($._expression)
-        )
-      ),
-    return_statement: ($) =>
-      prec.right(
-        seq(new RustRegex("(?iu)(return|возврат)"), optional($._expression))
-      ),
+      seq(new RustRegex("(?iu)(removeHandler|удалитьОбработчик)"), $._expression, ",", $._expression),
+    call_statement: ($) => prec.left(seq(choice($.method_call, $._member_call))),
+    raise_operator: ($) => prec.right(seq(new RustRegex("(?iu)(raise|вызватьисключение)"), optional($._expression))),
+    return_statement: ($) => prec.right(seq(new RustRegex("(?iu)(return|возврат)"), optional($._expression))),
     break_statement: ($) => new RustRegex("(?iu)(break|прервать)"),
     continue_statement: ($) => new RustRegex("(?iu)(continue|продолжить)"),
     while_loop: ($) =>
@@ -174,7 +132,7 @@ module.exports = grammar({
         $._expression,
         new RustRegex("(?iu)(do|цикл)"),
         optional($._code_block),
-        new RustRegex("(?iu)(endwhile|конеццикла)")
+        new RustRegex("(?iu)(enddo|endwhile|конеццикла)"),
       ),
     for_loop: ($) =>
       seq(
@@ -186,7 +144,7 @@ module.exports = grammar({
         $._expression,
         new RustRegex("(?iu)(цикл|do)"),
         optional($._code_block),
-        new RustRegex("(?iu)(конеццикла|enddo)")
+        new RustRegex("(?iu)(конеццикла|enddo)"),
       ),
     for_each_loop: ($) =>
       seq(
@@ -196,7 +154,7 @@ module.exports = grammar({
         $.member_access,
         new RustRegex("(?iu)(do|цикл)"),
         optional($._code_block),
-        new RustRegex("(?iu)(enddo|конеццикла)")
+        new RustRegex("(?iu)(enddo|конеццикла)"),
       ),
     try_statement: ($) =>
       seq(
@@ -204,7 +162,7 @@ module.exports = grammar({
         optional($._code_block),
         new RustRegex("(?iu)(исключение|except)"),
         optional($._code_block),
-        new RustRegex("(?iu)(endtry|конецпопытки)")
+        new RustRegex("(?iu)(endtry|конецпопытки)"),
       ),
     if_statement: ($) =>
       seq(
@@ -217,32 +175,25 @@ module.exports = grammar({
             new RustRegex("(?iu)(elsif|иначеесли)"),
             $._expression,
             new RustRegex("(?iu)(then|тогда)"),
-            optional($._code_block)
-          )
+            optional($._code_block),
+          ),
         ),
-        optional(
-          seq(new RustRegex("(?iu)(else|иначе)"), optional($._code_block))
-        ),
-        new RustRegex("(?iu)(endif|конецесли)")
+        optional(seq(new RustRegex("(?iu)(else|иначе)"), optional($._code_block))),
+        new RustRegex("(?iu)(endif|конецесли)"),
       ),
-    ternary_operator: ($) =>
-      seq("?", "(", $._expression, ",", $._expression, ",", $._expression, ")"),
+    ternary_operator: ($) => seq("?", "(", $._expression, ",", $._expression, ",", $._expression, ")"),
     new_operator: ($) =>
       prec.right(
         choice(
-          seq(
-            new RustRegex("(?iu)(новый|new)"),
-            $.member_access,
-            optional(";")
-          ),
+          seq(new RustRegex("(?iu)(новый|new)"), $.member_access, optional(";")),
           seq(
             new RustRegex("(?iu)(новый|new)"),
             "(",
-            field("type_name", $.identifier),
-            optional(seq(",", $.identifier)),
-            ")"
-          )
-        )
+            field("type_name", $._expression),
+            optional(seq(",", $._expression)),
+            ")",
+          ),
+        ),
       ),
     _expression: ($) =>
       choice(
@@ -251,64 +202,37 @@ module.exports = grammar({
         $.member_access,
         $.ternary_operator,
         $.new_operator,
-        $._const_value
+        $._const_value,
       ),
 
     _const_value: ($) =>
-      choice(
-        $.number,
-        $.string,
-        $.null_literal,
-        $.undefined_literal,
-        $.true_literal,
-        $.false_literal,
-        $.date_literal
-      ),
+      choice($.number, $.string, $.null_literal, $.undefined_literal, $.true_literal, $.false_literal, $.date_literal),
 
     assignment: ($) =>
       prec.left(
         seq(
-          field(
-            "target",
-            choice($.identifier, $.index_access, $.member_property)
-          ),
+          field("target", choice($.identifier, $.index_access, $.member_property)),
           "=",
           field("value", $._expression),
-          optional(";")
-        )
+          optional(";"),
+        ),
       ),
-    member_access: ($) =>
-      choice(
-        $.identifier,
-        $.index_access,
-        $.method_call,
-        $._member_call,
-        $.member_property
-      ),
+    member_access: ($) => choice($.identifier, $.index_access, $.method_call, $._member_call, $.member_property),
     _member_call: ($) => prec.left(seq($.member_access, ".", $.method_call)),
-    method_call: ($) =>
-      prec.left(PREC.CALL, seq($.identifier, "(", optional($.call_args), ")")),
-    member_property: ($) =>
-      prec.left(
-        seq($.member_access, ".", choice($.identifier, $.index_access))
-      ),
-    index_access: ($) =>
-      seq(choice($.identifier, $.method_call), "[", $._expression, "]"),
+    method_call: ($) => prec.left(PREC.CALL, seq($.identifier, "(", optional($.call_args), ")")),
+    member_property: ($) => prec.left(seq($.member_access, ".", choice($.identifier, $.index_access))),
+    index_access: ($) => prec.left(seq(choice($.identifier, $.method_call, $.index_access), "[", $._expression, "]")),
 
     call_args: ($) =>
       choice(
         seq($._expression, repeat(seq(",", optional($._expression)))),
-        seq(optional($._expression), repeat1(seq(",", optional($._expression))))
+        seq(optional($._expression), repeat1(seq(",", optional($._expression)))),
       ),
 
     unary_expression: ($) =>
       prec(
         PREC.UNARY,
-        choice(
-          seq("-", $._expression),
-          seq("+", $._expression),
-          seq(new RustRegex("(?iu)(not|не)"), $._expression)
-        )
+        choice(seq("-", $._expression), seq("+", $._expression), seq(new RustRegex("(?iu)(not|не)"), $._expression)),
       ),
 
     binary_expression: ($) =>
@@ -325,32 +249,21 @@ module.exports = grammar({
         prec.left(PREC.RELATIONAL, seq($._expression, ">=", $._expression)),
         prec.left(PREC.RELATIONAL, seq($._expression, ">", $._expression)),
         prec.left(PREC.RELATIONAL, seq($._expression, "<>", $._expression)),
-        prec.left(
-          PREC.LOGICAL_AND,
-          seq($._expression, new RustRegex("(?iu)(and|и)"), $._expression)
-        ),
-        prec.left(
-          PREC.LOGICAL_OR,
-          seq($._expression, new RustRegex("(?iu)(or|или)"), $._expression)
-        )
+        prec.left(PREC.LOGICAL_AND, seq($._expression, new RustRegex("(?iu)(and|и)"), $._expression)),
+        prec.left(PREC.LOGICAL_OR, seq($._expression, new RustRegex("(?iu)(or|или)"), $._expression)),
       ),
 
-    number: (_) =>
-      token(seq(optional(choice("+", "-")), /\d+/, optional(/\\.d+/))),
+    number: (_) => token(seq(optional(choice("+", "-")), /\d+/, optional(/\.\d+/))),
     _comment: (_) => seq("//", /.*/),
-    identifier: ($) => /[a-zA-Zа-яА-Я_][a-zA-Zа-яА-Я0-9_]*/,
+    identifier: ($) => /[\p{L}_][\p{L}\p{Nd}_]*/,
     _preprocessor_directive: (_) => seq("#", /.*/),
     string: ($) =>
       choice(
         seq('"', token(prec(1, /([^"\r\n]|"")*/)), '"'),
-        seq(
-          '"',
-          token(prec(1, /([^"\r\n]|"")*/)),
-          repeat1(seq("|", token(prec(1, /([^"\r\n]|"")*/)))),
-          '"'
-        )
+        seq('"', token(prec(1, /([^"\r\n]|"")*/)), repeat1(seq("|", token(prec(1, /([^"\r\n]|"")*/)))), '"'),
       ),
-    date_literal: ($) => /'\d{8,14}'/,
+    // Digits, which may be grouped with separators, as in '2021-06-24 10:00:00'.
+    date_literal: ($) => /'\d[\d .:\/T-]*'/,
     null_literal: ($) => new RustRegex("(?iu)null"),
     true_literal: ($) => new RustRegex("(?iu)True|Истина"),
     false_literal: ($) => new RustRegex("(?iu)False|Ложь"),
